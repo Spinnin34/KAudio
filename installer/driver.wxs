@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="KAudio Virtual Output" Manufacturer="KAudio" Language="1033" Version="$(var.AppVersion)" UpgradeCode="C28F2B64-0D7C-41CC-AAD2-D07C69EC069E">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64"/>
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer KAudio driver is already installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Directory Id="TARGETDIR" Name="SourceDir"><Directory Id="ProgramFiles64Folder"><Directory Id="KAUDIODRIVER" Name="KAudio Driver">
+      <Component Id="DriverFiles" Guid="E1B5907A-3054-45C4-A9C6-B1EBC0479AC7" Win64="yes">
+        <File Id="DeviceSetup" Source="$(var.DriverFiles)\device-setup.exe" KeyPath="yes"/>
+        <File Source="$(var.DriverFiles)\KAudioRender.inf"/><File Source="$(var.DriverFiles)\KAudioRender.sys"/>
+        <File Source="$(var.DriverFiles)\kaudiorender.cat"/>
+      </Component>
+    </Directory></Directory></Directory>
+    <Feature Id="Driver" Level="1"><ComponentRef Id="DriverFiles"/></Feature>
+    <CustomAction Id="InstallDevice" FileKey="DeviceSetup" ExeCommand="install" Execute="deferred" Impersonate="no" Return="check"/>
+    <CustomAction Id="UndoInstall" FileKey="DeviceSetup" ExeCommand="remove" Execute="rollback" Impersonate="no" Return="ignore"/>
+    <CustomAction Id="RemoveDevice" FileKey="DeviceSetup" ExeCommand="remove" Execute="deferred" Impersonate="no" Return="check"/>
+    <CustomAction Id="UndoRemove" FileKey="DeviceSetup" ExeCommand="install" Execute="rollback" Impersonate="no" Return="ignore"/>
+    <InstallExecuteSequence>
+      <Custom Action="UndoInstall" After="InstallFiles">NOT Installed AND NOT WIX_UPGRADE_DETECTED</Custom>
+      <Custom Action="InstallDevice" After="UndoInstall">NOT REMOVE</Custom>
+      <Custom Action="UndoRemove" Before="RemoveDevice">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+      <Custom Action="RemoveDevice" Before="RemoveFiles">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+    </InstallExecuteSequence>
+  </Product>
+</Wix>

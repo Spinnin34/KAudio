@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="KAudio" Language="3082" Version="$(var.AppVersion)"
+           Manufacturer="KAudio" UpgradeCode="F0DE2DE9-7459-41FD-8E59-32B8CDDE2B45">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
+             InstallPrivileges="limited" Platform="x64" SummaryCodepage="1252" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <MajorUpgrade DowngradeErrorMessage="Ya hay una versión más reciente de KAudio instalada." />
+    <Property Id="KAUDIO_WINDOWS_BUILD" Secure="yes">
+      <RegistrySearch Id="ReadWindowsBuild" Root="HKLM"
+                      Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+                      Name="CurrentBuildNumber" Type="raw" Win64="yes" />
+    </Property>
+    <Condition Message="KAudio requiere Windows 10 u 11 de 64 bits.">
+      Installed OR (VersionNT64 AND KAUDIO_WINDOWS_BUILD &gt;= 10240)
+    </Condition>
+
+    <Property Id="PREVIOUSINSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="ReadInstallPath" Root="HKCU" Key="Software\KAudio\Installer"
+                      Name="InstallPath" Type="raw" Win64="yes" />
+    </Property>
+    <SetProperty Id="INSTALLFOLDER" Value="[PREVIOUSINSTALLFOLDER]" After="AppSearch" Sequence="both">
+      PREVIOUSINSTALLFOLDER AND NOT INSTALLFOLDER
+    </SetProperty>
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.SourceRoot)/installer/banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.SourceRoot)/installer/welcome.bmp" />
+
+    <Icon Id="KAudioIcon" SourceFile="$(var.SourceRoot)\assets\kaudio.ico" />
+    <Property Id="ARPPRODUCTICON" Value="KAudioIcon" />
+    <Property Id="ARPINSTALLLOCATION" Secure="yes" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="KAudio" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="KAudioMenu" Name="KAudio" />
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="KAudioFiles" Guid="772348DE-32A3-4D4A-92EB-08D85F17B99A" Win64="yes">
+        <File Id="KAudioGui" Source="$(var.Binaries)\kaudio-gui.exe" />
+        <File Id="KAudioCli" Source="$(var.Binaries)\kaudio.exe" />
+        <File Id="KAudioReadme" Source="$(var.SourceRoot)\README.md" />
+        <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\KAudio\Installer" Name="InstallPath"
+                       Value="[INSTALLFOLDER]" Type="string" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+    <DirectoryRef Id="KAudioMenu">
+      <Component Id="KAudioShortcut" Guid="7CAD6B68-051A-4C69-ACC6-D25189E892AA" Win64="yes">
+        <Shortcut Id="OpenKAudio" Name="KAudio" Description="Abre el mezclador de audio KAudio"
+                  Target="[INSTALLFOLDER]kaudio-gui.exe" WorkingDirectory="INSTALLFOLDER" Icon="KAudioIcon" />
+        <RemoveFolder Id="RemoveKAudioMenu" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\KAudio\Installer" Name="Shortcut"
+                       Value="1" Type="integer" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="Main" Title="KAudio" Level="1">
+      <ComponentRef Id="KAudioFiles" />
+      <ComponentRef Id="KAudioShortcut" />
+    </Feature>
+    <UIRef Id="KAudioUI" />
+  </Product>
+  <Fragment>
+    <UI Id="KAudioUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <Property Id="WixUI_Mode" Value="Minimal" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="WelcomeDlg" />
+
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg">NOT Installed</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg">Installed</Publish>
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg">1</Publish>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999">1</Publish>
+      <InstallUISequence>
+        <Show Dialog="WelcomeDlg" Before="ProgressDlg">NOT Installed</Show>
+      </InstallUISequence>
+      <Property Id="ARPNOMODIFY" Value="1" />
+    </UI>
+    <UIRef Id="WixUI_Common" />
+  </Fragment>
+</Wix>
+

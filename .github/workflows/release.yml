@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Comprobar versión y extraer los cambios
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          if ($env:TAG -ne "v$version") { throw "La etiqueta $env:TAG no coincide con la versión $version de Cargo.toml." }
+          $changelog = Get-Content CHANGELOG.md -Raw
+          $section = [regex]::Match($changelog, "(?ms)^## \[$([regex]::Escape($version))\][^\r\n]*\r?\n(.*?)(?=^## \[|\z)")
+          $notes = $section.Groups[1].Value.Trim()
+          if (!$notes) { throw "CHANGELOG.md no tiene cambios para la versión $version." }
+          Set-Content "$env:RUNNER_TEMP/notes.md" $notes
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Pruebas
+        run: cargo test --locked
+
+      - name: Compilar KAudio
+        run: ./build.ps1 -Destination "dist/KAudio-$env:VERSION"
+
+      - name: Compilar el instalador
+        run: |
+          if (!$env:WIX) { throw 'WiX 3 no está instalado en el runner.' }
+          ./installer/build-setup.ps1 -WixBin (Join-Path $env:WIX 'bin')
+
+      - name: Publicar la release
+        run: |
+          gh release create $env:TAG "dist/KAudio-$env:VERSION/KAudio-$env:VERSION-Setup-x64.exe" --verify-tag --title "KAudio $env:VERSION" --notes-file "$env:RUNNER_TEMP/notes.md"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

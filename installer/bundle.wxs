@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:util="http://schemas.microsoft.com/wix/UtilExtension" xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+  <Bundle Name="KAudio" Version="$(var.AppVersion).0" Manufacturer="KAudio" UpgradeCode="419CE683-6595-47E0-BFD1-900E60EC88C8" IconSourceFile="$(var.Logo)">
+    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.HyperlinkLicense">
+      <bal:WixStandardBootstrapperApplication LicenseUrl="" LogoFile="$(var.Banner)" SuppressOptionsUI="yes"/>
+    </BootstrapperApplicationRef>
+    <util:RegistrySearch Id="ReadBuild" Variable="KaWindowsBuild" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Value="CurrentBuildNumber" Result="value" Win64="yes"/>
+    <Chain>
+      <MsiPackage SourceFile="$(var.AppMsi)" DisplayInternalUI="no" Compressed="yes"/>
+      <?ifdef DriverMsi?>
+      <MsiPackage SourceFile="$(var.DriverMsi)" InstallCondition="VersionNT64 AND KaWindowsBuild &gt;= 22000" DisplayInternalUI="no" Compressed="yes"/>
+      <?endif?>
+    </Chain>
+  </Bundle>
+</Wix>
