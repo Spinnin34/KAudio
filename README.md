@@ -3,7 +3,7 @@
 
 Mezclador por aplicación para Windows 10 y 11. Detecta sesiones en las salidas activas, nivela diferencias gradualmente y conserva las prioridades que eliges para cada aplicación.
 
-![Mezcla de KAudio: Spotify baja mientras suena Discord](docs/capturas/mezcla.png)
+![Mezcla de KAudio: Spotify baja mientras suena Discord](docs/screenshots/mezcla.png)
 
 *Capturas de la interfaz de KAudio con aplicaciones de ejemplo.*
 
@@ -36,7 +36,7 @@ Las prioridades manuales sobreviven al cambio de modo. Elige **Auto** en una apl
 
 **Ajustes → Prioridad** ofrece ajustes de sensibilidad, confirmación, atenuación y recuperación. **Automatizar vídeo y voz** activa la pausa o atenuación de música según la reproducción multimedia de Windows y la señal de las apps de voz. La bajada por prioridad se suma a la nivelación, así que el fondo cede aunque ya estuviera nivelado. Entre la nivelación, los picos y el control de varias fuentes prevalece la corrección más fuerte. La nivelación reduce como máximo de 8 a 12 dB según el modo y 18 dB en Escucha suave; se cambia en **Ajustes → Niveles**. **Cuánto baja el fondo**, en la mezcla, fija la bajada por prioridad: hasta 8, 12 o 18 dB.
 
-![Ajustes de prioridad](docs/capturas/ajustes-prioridad.png)
+![Ajustes de prioridad](docs/screenshots/ajustes-prioridad.png)
 
 ## Controles de cada aplicación
 
@@ -46,7 +46,7 @@ Pulsa una columna para abrir su panel.
 - **Poner un tope**: arrastra dentro de la columna, o usa el control del panel. El líquido que queda por encima del tope se ve gris; arrastrar hasta arriba del todo lo quita. Es el volumen máximo de Windows para esa aplicación mientras KAudio nivela, aunque la subas desde Windows. También vale si no se nivela. Se guarda con los ajustes y los perfiles.
 - **Silenciar** y **Oír solo esta**: la segunda calla las demás aplicaciones hasta que la quitas, se cierra la aplicación elegida o sales de KAudio.
 
-![Tope de volumen en la columna de un juego](docs/capturas/tope.png)
+![Tope de volumen en la columna de un juego](docs/screenshots/tope.png)
 
 ## Atajos de teclado
 
@@ -65,7 +65,7 @@ Con la ventana de KAudio delante, valen para la aplicación abierta en el panel.
 
 En **Ajustes → Perfiles**, elige un perfil y añade una aplicación en **Cargarlo con una aplicación**. KAudio lo carga cuando esa aplicación abre su audio. Unos segundos después de cerrarla vuelve a los ajustes que tenías, también si KAudio se cerró a mitad. Los cambios que hagas mientras tanto se pierden al volver, salvo que actualices el perfil. Si cargas otro perfil a mano, se queda el que elijas.
 
-![Perfil que se carga al abrir un juego](docs/capturas/ajustes-perfiles.png)
+![Perfil que se carga al abrir un juego](docs/screenshots/ajustes-perfiles.png)
 
 ## Juegos y estabilidad del volumen
 
@@ -97,7 +97,7 @@ Con la ruta activada, el panel **Salida procesada** muestra la sonoridad moment�
 
 Puedes conservar la ruta al pausar la nivelación si eliges un dispositivo de destino concreto. Si desaparece, KAudio vuelve a intentar abrirlo. Al salir por completo se detiene el encaminamiento. Desde el menú de la bandeja puedes abrir **Seleccionar salida en Windows** para volver a tus altavoces. El idioma y el diagnóstico local se encuentran en **Ajustes → Ventana**. El diagnóstico incluye mediciones digitales, recuentos y estado del motor.
 
-![Ajustes de la salida procesada](docs/capturas/ajustes-salida.png)
+![Ajustes de la salida procesada](docs/screenshots/ajustes-salida.png)
 
 ## Consola
 
