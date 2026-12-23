@@ -3,6 +3,10 @@
 
 Mezclador por aplicación para Windows 10 y 11. Detecta sesiones en las salidas activas, nivela diferencias gradualmente y conserva las prioridades que eliges para cada aplicación.
 
+![Mezcla de KAudio: Spotify baja mientras suena Discord](docs/images/mezcla.png)
+
+*Capturas de la interfaz de KAudio con aplicaciones de ejemplo.*
+
 ## Instalación en Windows
 
 Descarga **KAudio-0.8.0-Setup-x64.exe** desde [Releases](https://github.com/Spinnin34/KAudio/releases/latest) y ábrelo. El instalador crea un acceso en Inicio para tu cuenta y agrega KAudio a **Configuración → Aplicaciones instaladas**. Los perfiles y ajustes se guardan en %APPDATA%\KAudio. La instalación y la desinstalación conservan esos archivos.
@@ -32,6 +36,8 @@ Las prioridades manuales sobreviven al cambio de modo. Elige **Auto** en una apl
 
 **Ajustes → Prioridad** ofrece ajustes de sensibilidad, confirmación, atenuación y recuperación. **Automatizar vídeo y voz** activa la pausa o atenuación de música según la reproducción multimedia de Windows y la señal de las apps de voz. La bajada por prioridad se suma a la nivelación, así que el fondo cede aunque ya estuviera nivelado. Entre la nivelación, los picos y el control de varias fuentes prevalece la corrección más fuerte. La nivelación reduce como máximo de 8 a 12 dB según el modo y 18 dB en Escucha suave; se cambia en **Ajustes → Niveles**. **Cuánto baja el fondo**, en la mezcla, fija la bajada por prioridad: hasta 8, 12 o 18 dB.
 
+![Ajustes de prioridad](docs/images/ajustes-prioridad.png)
+
 ## Controles de cada aplicación
 
 Pulsa una columna para abrir su panel.
@@ -39,6 +45,8 @@ Pulsa una columna para abrir su panel.
 - **Tu volumen**: muévelo con el control del panel. Con la nivelación activa pasa a ser un volumen manual: KAudio deja de nivelar la aplicación, pero esta sigue cediendo a las de mayor prioridad. Se recuerda al pausar y si la aplicación reabre su audio, hasta que sales de KAudio.
 - **Poner un tope**: arrastra dentro de la columna, o usa el control del panel. El líquido que queda por encima del tope se ve gris; arrastrar hasta arriba del todo lo quita. Es el volumen máximo de Windows para esa aplicación mientras KAudio nivela, aunque la subas desde Windows. También vale si no se nivela. Se guarda con los ajustes y los perfiles.
 - **Silenciar** y **Oír solo esta**: la segunda calla las demás aplicaciones hasta que la quitas, se cierra la aplicación elegida o sales de KAudio.
+
+![Tope de volumen en la columna de un juego](docs/images/tope.png)
 
 ## Atajos de teclado
 
@@ -56,6 +64,8 @@ Con la ventana de KAudio delante, valen para la aplicación abierta en el panel.
 ## Perfiles automáticos
 
 En **Ajustes → Perfiles**, elige un perfil y añade una aplicación en **Cargarlo con una aplicación**. KAudio lo carga cuando esa aplicación abre su audio. Unos segundos después de cerrarla vuelve a los ajustes que tenías, también si KAudio se cerró a mitad. Los cambios que hagas mientras tanto se pierden al volver, salvo que actualices el perfil. Si cargas otro perfil a mano, se queda el que elijas.
+
+![Perfil que se carga al abrir un juego](docs/images/ajustes-perfiles.png)
 
 ## Juegos y estabilidad del volumen
 
@@ -86,6 +96,8 @@ El botón con el nombre de la salida, arriba a la derecha, permite escoger el di
 Con la ruta activada, el panel **Salida procesada** muestra la sonoridad momentánea, la sonoridad a tres segundos y el pico verdadero antes y después del procesado. El ajuste de sonoridad solo atenúa, y el ajuste inicial de ganancia es 0 dB. La comparación mantiene el limitador. Las aplicaciones enviadas a otro dispositivo quedan fuera de esta medición. Para escuchar un ejemplo en el destino seleccionado, usa **Prueba de voz y música**.
 
 Puedes conservar la ruta al pausar la nivelación si eliges un dispositivo de destino concreto. Si desaparece, KAudio vuelve a intentar abrirlo. Al salir por completo se detiene el encaminamiento. Desde el menú de la bandeja puedes abrir **Seleccionar salida en Windows** para volver a tus altavoces. El idioma y el diagnóstico local se encuentran en **Ajustes → Ventana**. El diagnóstico incluye mediciones digitales, recuentos y estado del motor.
+
+![Ajustes de la salida procesada](docs/images/ajustes-salida.png)
 
 ## Consola
 
